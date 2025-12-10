@@ -5,7 +5,7 @@
 #include <vector>
 
 struct GameParams {
-  // Основные параметры из парсера товарища
+  // Основные параметры
   double p = 0.0;      // maxProductCost (p) - максимальная цена продукта
   int n = 0;           // num - количество фирм
   double rho = 0.0;    // discount (ρ) - коэффициент дисконтирования

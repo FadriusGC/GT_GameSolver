@@ -5,7 +5,7 @@
 
 class Solver {
  public:
-  // Решение игры (точный аналог Solve() товарища)
+  // Решение игры
   static GameResults solve(const GameParams& params);
 
  private:

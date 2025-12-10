@@ -31,14 +31,14 @@ void TextView::createTable(std::ostream& stream,
   int T = static_cast<int>(data[0].size()) - 1;
 
   stream << u8"\n" << title << u8"\n";
-  stream << std::string(60, '-') << u8"\n";
+  stream << std::string(80, '-') << u8"\n";
 
   // Заголовок таблицы
   stream << std::setw(15) << u8"Фирма \\ Время";
   for (int t = 0; t <= T; t++) {
     stream << std::setw(12) << (u8"t=" + std::to_string(t));
   }
-  stream << u8"\n" << std::string(60, '-') << u8"\n";
+  stream << u8"\n" << std::string(80, '-') << u8"\n";
 
   // Данные
   for (int i = 0; i < n; i++) {
@@ -74,14 +74,14 @@ void TextView::writeResultsToFile(const GameResults& results,
   file << std::fixed << std::setprecision(3);
 
   // Заголовок
-  file << u8"=========================================================\n";
-  file << u8"            РЕЗУЛЬТАТЫ ДИНАМИЧЕСКОЙ ИГРЫ\n";
-  file << u8"         (с обучением и сотрудничеством фирм)\n";
-  file << u8"=========================================================\n\n";
+  file << u8"==================================================\n";
+  file << u8"       РЕШЕНИЕ ДИНАМИЧЕСКОЙ СЕТЕВОЙ ИГРЫ\n";
+  file << u8"              Автор: Гришин Д.А.\n";
+  file << u8"==================================================\n\n";
   file << u8"Параметры задачи:\n";
   file << u8"Количество фирм (n): " << n << u8"\n";
   file << u8"Количество периодов (T): " << T << u8"\n";
-  file << u8"=========================================================\n\n";
+  file << u8"==================================================\n\n";
 
   // Блок 1: Выпуск продукции (u_i(t))
   createTable(file, results.u, u8"БЛОК 1: ВЫПУСК ПРОДУКЦИИ (u_i(t))", u8"u_",
@@ -98,7 +98,7 @@ void TextView::writeResultsToFile(const GameResults& results,
 
   // Блок 4: Прибыли фирм
   file << u8"\nБЛОК 4: ПРИБЫЛИ ФИРМ\n";
-  file << std::string(60, '-') << u8"\n";
+  file << std::string(80, '-') << u8"\n";
   for (int i = 0; i < n; i++) {
     file << u8"Фирма " << i + 1 << u8": "
          << formatNumber(results.profits[i], 15, 2) << u8"\n";
@@ -106,7 +106,7 @@ void TextView::writeResultsToFile(const GameResults& results,
 
   // Блок 5: Сводная информация
   file << u8"\nБЛОК 5: СВОДНАЯ ИНФОРМАЦИЯ\n";
-  file << std::string(60, '-') << u8"\n";
+  file << std::string(80, '-') << u8"\n";
 
   double totalProfit = 0.0;
   double maxProfit = results.profits[0];
@@ -166,9 +166,9 @@ void TextView::displayResults(const GameResults& results) {
 
   std::cout << std::fixed << std::setprecision(3);
 
-  std::cout << u8"\n" << std::string(60, '=') << std::endl;
+  std::cout << u8"\n" << std::string(50, '=') << std::endl;
   std::cout << u8"           ОСНОВНЫЕ РЕЗУЛЬТАТЫ" << std::endl;
-  std::cout << std::string(60, '=') << std::endl;
+  std::cout << std::string(50, '=') << std::endl;
 
   // Прибыли
   std::cout << u8"\nПРИБЫЛИ ФИРМ:\n";
@@ -184,7 +184,7 @@ void TextView::displayResults(const GameResults& results) {
   // Пример динамики для первой фирмы
   if (n > 0) {
     std::cout << u8"\nДИНАМИКА ФИРМЫ 1 (в качестве примера):\n";
-    std::cout << std::string(60, '-') << std::endl;
+    std::cout << std::string(40, '-') << std::endl;
     std::cout << std::setw(8) << u8"Время(t)" << std::setw(12) << u8"u_1(t)"
               << std::setw(12) << u8"y_1(t)" << std::setw(12) << u8"c_1(t)"
               << std::endl;
@@ -208,9 +208,9 @@ void TextView::displayFullResults(const GameResults& results) {
 
   std::cout << std::fixed << std::setprecision(3);
 
-  std::cout << u8"\n" << std::string(60, '=') << std::endl;
+  std::cout << u8"\n" << std::string(50, '=') << std::endl;
   std::cout << u8"           ПОЛНЫЕ РЕЗУЛЬТАТЫ" << std::endl;
-  std::cout << std::string(60, '=') << std::endl;
+  std::cout << std::string(50, '=') << std::endl;
 
   // Блок 1: Выпуск продукции (u_i(t))
   createTable(std::cout, results.u, u8"БЛОК 1: ВЫПУСК ПРОДУКЦИИ (u_i(t))",
@@ -227,7 +227,7 @@ void TextView::displayFullResults(const GameResults& results) {
 
   // Блок 4: Прибыли фирм
   std::cout << u8"\nБЛОК 4: ПРИБЫЛИ ФИРМ\n";
-  std::cout << std::string(60, '-') << std::endl;
+  std::cout << std::string(80, '-') << std::endl;
   for (int i = 0; i < n; i++) {
     std::cout << u8"Фирма " << i + 1 << u8": "
               << formatNumber(results.profits[i], 15, 2) << std::endl;
@@ -235,7 +235,7 @@ void TextView::displayFullResults(const GameResults& results) {
 
   // Блок 5: Сводная информация
   std::cout << u8"\nБЛОК 5: СВОДНАЯ ИНФОРМАЦИЯ\n";
-  std::cout << std::string(60, '-') << std::endl;
+  std::cout << std::string(80, '-') << std::endl;
 
   double totalProfit = 0.0;
   double maxProfit = results.profits[0];

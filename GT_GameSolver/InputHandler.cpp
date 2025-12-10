@@ -67,7 +67,7 @@ GameParams InputHandler::loadFromFile(const std::string& filename) {
         u8"Недостаточно строк в файле. Ожидается минимум 12 строк.");
   }
 
-  // Парсим данные в точном соответствии с парсером товарища
+  // Парсим данные
   try {
     // Строка 0: p (maxProductCost)
     params.p = parseDouble(lines[0]);
@@ -139,7 +139,7 @@ GameParams InputHandler::loadFromFile(const std::string& filename) {
 
   // Выводим информацию о загруженных данных
   std::cout << u8"\nЗагружены параметры из файла:\n";
-  std::cout << u8"===============================\n";
+  std::cout << u8"==================================================\n";
   printParam(u8"Максимальная цена продукта", "p", params.p);
   printParam(u8"Количество фирм", "n", params.n);
   printParam(u8"Коэффициент дисконтирования", u8"ρ", params.rho);
@@ -276,7 +276,7 @@ GameParams InputHandler::useTestData() {
   }
 
   std::cout << u8"\nИспользуются тестовые данные:\n";
-  std::cout << u8"=============================\n";
+  std::cout << u8"==================================================\n";
   printParam(u8"Коэффициент затрат на инвестиции", u8"ε", params.epsilon);
   printParam(u8"Количество фирм", "n", params.n);
   printParam(u8"Количество периодов", "T", params.T);
@@ -332,6 +332,6 @@ bool InputHandler::validateParams(const GameParams& params) {
     return false;
   }
 
-  std::cout << u8"\n✓ Параметры успешно проверены.\n";
+  std::cout << u8"\nПараметры успешно проверены.\n";
   return true;
 }

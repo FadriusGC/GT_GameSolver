@@ -17,7 +17,7 @@ GameResults Solver::solve(const GameParams& params) {
   int n = params.n;
   int T = params.T;
 
-  // Инициализация массивов как у товарища
+  // Инициализация массивов
   std::vector<std::vector<double>> c(n, std::vector<double>(T + 1, 0.0));
   std::vector<std::vector<double>> phi(n, std::vector<double>(T + 1, 0.0));
   std::vector<std::vector<double>> y(n, std::vector<double>(T + 1, 0.0));
@@ -25,7 +25,7 @@ GameResults Solver::solve(const GameParams& params) {
   std::vector<std::vector<std::vector<int>>> g(
       n, std::vector<std::vector<int>>(n, std::vector<int>(T + 1, 0)));
 
-  // 1. Инициализация начальных условий (как у товарища)
+  // 1. Инициализация начальных условий
   for (int i = 0; i < n; i++) {
     for (int t = 0; t <= T; t++) {
       c[i][t] = params.c0[i];  // c[i,t] = c[i,0] для всех t
@@ -37,15 +37,11 @@ GameResults Solver::solve(const GameParams& params) {
     phi[i][T] = -powDiscount(params.rho, T) * params.eta;
   }
 
-  // y[i,T-1] = -personalInvestments (α) / (discount^(T-1) * conversion (ε)) *
-  // phi[i,T]
   for (int i = 0; i < n; i++) {
     y[i][T - 1] = -params.alpha /
                   (powDiscount(params.rho, T - 1) * params.epsilon) * phi[i][T];
   }
 
-  // u[i,0] = (maxProductCost (p) - (n+1)*unitCosts[i,0] + sumOtherCosts) /
-  // (n+1)
   for (int i = 0; i < n; i++) {
     double sumOtherCosts = 0.0;
     for (int j = 0; j < n; j++) {
@@ -71,8 +67,8 @@ GameResults Solver::solve(const GameParams& params) {
     }
   }
 
-  // 2. Итерационный процесс (метод стрельбы)
-  double epsilon = 1e-100;  // как у товарища
+  // 2. Итерационный процесс
+  double epsilon = 1e-100;
   int maxIterations = 1000;
 
   for (int iter = 0; iter < maxIterations; iter++) {
@@ -82,7 +78,7 @@ GameResults Solver::solve(const GameParams& params) {
     auto old_y = y;
     auto old_u = u;
 
-    // 2.1 Обратный проход (от T-1 к 0) - как у товарища
+    // 2.1 Обратный проход (от T-1 к 0)
     for (int t = T - 1; t >= 0; t--) {
       for (int i = 0; i < n; i++) {
         // Оптимальные инвестиции
@@ -106,7 +102,7 @@ GameResults Solver::solve(const GameParams& params) {
       }
     }
 
-    // 2.2 Прямой проход (от 0 к T) - как у товарища
+    // 2.2 Прямой проход (от 0 к T)
     for (int t = 0; t <= T; t++) {
       for (int i = 0; i < n; i++) {
         // Суммарный эффект от сотрудничества
@@ -128,7 +124,6 @@ GameResults Solver::solve(const GameParams& params) {
           c[i][t + 1] = params.delta * c[i][t] - params.alpha * y[i][t] - sumG;
         }
 
-        // Оптимальный выпуск (равновесие Курно)
         double sumC = 0.0;
         for (int j = 0; j < n; j++) {
           sumC += c[j][t];
@@ -138,7 +133,7 @@ GameResults Solver::solve(const GameParams& params) {
       }
     }
 
-    // 2.3 Проверка сходимости - как у товарища
+    // 2.3 Проверка сходимости
     double maxChange = 0.0;
     for (int i = 0; i < n; i++) {
       for (int t = 0; t <= T; t++) {
@@ -159,7 +154,7 @@ GameResults Solver::solve(const GameParams& params) {
     }
   }
 
-  // 3. Расчет прибылей - как у товарища
+  // 3. Расчет прибылей
   std::vector<double> profits(n, 0.0);
 
   for (int i = 0; i < n; i++) {
@@ -195,7 +190,7 @@ GameResults Solver::solve(const GameParams& params) {
     profits[i] = profit;
   }
 
-  // Корректировка сетевых структур (взаимность) - как у товарища
+  // Корректировка сетевых структур (взаимность)
   for (int t = 0; t <= T; t++) {
     for (int i = 0; i < n; i++) {
       for (int j = 0; j < n; j++) {

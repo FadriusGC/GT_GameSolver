@@ -7,7 +7,7 @@
 
 class InputHandler {
  public:
-  // Загрузка данных из файла (аналог Parse() товарища)
+  // Загрузка данных из файла
   static GameParams loadFromFile(const std::string& filename);
 
   // Ручной ввод данных
