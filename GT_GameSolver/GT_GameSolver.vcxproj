@@ -124,6 +124,17 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="GT_GameSolver.cpp" />
+    <ClCompile Include="InputHandler.cpp" />
+    <ClCompile Include="Solver.cpp" />
+    <ClCompile Include="TextView.cpp" />
+    <ClCompile Include="Utils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="InputData.h" />
+    <ClInclude Include="InputHandler.h" />
+    <ClInclude Include="Solver.h" />
+    <ClInclude Include="TextView.h" />
+    <ClInclude Include="Utils.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
