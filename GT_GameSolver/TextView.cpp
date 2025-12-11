@@ -42,8 +42,7 @@ void TextView::createTable(std::ostream& stream,
 
   // Данные
   for (int i = 0; i < n; i++) {
-    stream << std::setw(15)
-           << (rowPrefix + std::to_string(i + 1) + u8"(t) [" + symbol + u8"]");
+    stream << std::setw(15) << (rowPrefix + std::to_string(i + 1) + u8"(t)");
     for (int t = 0; t <= T; t++) {
       stream << formatNumber(data[i][t]);
     }

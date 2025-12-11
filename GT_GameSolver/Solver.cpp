@@ -32,7 +32,7 @@ GameResults Solver::solve(const GameParams& params) {
     }
   }
 
-  // phi[i,T] = -discount^T * liquidity (η)
+  // phi[i,T] = -discount^T * term izderzh (η)
   for (int i = 0; i < n; i++) {
     phi[i][T] = -powDiscount(params.rho, T) * params.eta;
   }

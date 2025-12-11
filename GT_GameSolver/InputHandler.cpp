@@ -244,30 +244,29 @@ GameParams InputHandler::useTestData() {
   GameParams params;
 
   // Тестовые данные из задания
-  params.epsilon = 100.0;  // ε
-  params.n = 5;            // n
-  params.T = 4;            // T
-  params.eta = 100.0;      // η
+  params.epsilon = 1000.0;  // ε
+  params.n = 4;             // n
+  params.T = 3;             // T
+  params.eta = 1000.0;      // η
 
   params.eta_i.resize(params.n, 100000.0);  // η_i = 100000
 
   params.rho = 0.95;                  // ρ
   params.c0.resize(params.n, 100.0);  // c_0 = [100, 100, 100, 100, 100]
-  params.alpha = 1.5;                 // α
+  params.alpha = 1.8;                 // α
   params.beta = 1.0;                  // β
-  params.gamma = 0.7;                 // γ
-  params.p = 800.0;                   // p
-  params.delta = 1.2;                 // δ
+  params.gamma = 0.5;                 // γ
+  params.p = 500.0;                   // p
+  params.delta = 1.07;                // δ
 
   // Матрица стоимостей кооперации
   params.pi.resize(params.n, std::vector<double>(params.n, 0.0));
 
-  // Заполняем матрицу согласно тестовым данным
-  double matrix[5][5] = {{0, 800, 800, 800, 900},
-                         {800, 0, 900, 800, 10000},
-                         {900, 800, 0, 700, 800},
-                         {900, 700, 700, 0, 1000},
-                         {800, 800, 800, 700, 0}};
+  // Матрица сотрудн
+  double matrix[4][4] = {{0, 800, 800, 800},
+                         {800, 0, 800, 800},
+                         {900, 900, 0, 900},
+                         {1100, 1100, 1100, 0}};
 
   for (int i = 0; i < params.n; i++) {
     for (int j = 0; j < params.n; j++) {

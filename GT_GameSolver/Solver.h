@@ -9,7 +9,6 @@ class Solver {
   static GameResults solve(const GameParams& params);
 
  private:
-  // Вспомогательные функции
   static double powDiscount(double discount, int power);
 };
 
